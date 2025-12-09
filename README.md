@@ -25,14 +25,15 @@ being changed from [elixir-mongo](https://github.com/checkiz/elixir-mongo).
 ### `CBson.decode/1,2`
 
 * `CBson.decode(iodata)`
-* `CBson.decode(iodata, options)`
+* `CBson.decode(iodata, options) when is_list(options)`
 
 The options for decode are:
 
-* `:return_lists` - Return objects using the lists data(keywrods) type.
+* `:return_lists` - Return objects as `[{key, value}, {key, value}]`
+  instead of `%{key -> value}`.
 * `:return_atom` - Return objects using atom keys instead of string.
-  The internal implementation is using String.to_existing_atom/1, if 
-  convertion failed, the string key returned.
+  The internal implementation is using `String.to_existing_atom/1`, if
+  convertion fails, the String key is returned.
 * `{:nil_term, term}` - Returns the specified `term` instead of `nil`
   when decoding BSON. This is for people that wish to use `undefined`
   instead of `nil`.
@@ -53,7 +54,7 @@ The options for decode are:
 ### `CBson.encode/1,2`
 
 * `CBson.encode(bson_doc)`
-* `CBson.encode(bson_doc, options)`
+* `CBson.encode(bson_doc, options) when is_list(options)`
 
 The options for encode are:
 
